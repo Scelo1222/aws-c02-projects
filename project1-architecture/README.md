@@ -27,6 +27,12 @@ SNS Topic -> SQS Queue -> Lambda Function -> DynamoDB + S3
 6. **Cost safety:** Used free S3/DynamoDB Gateway Endpoints instead of a NAT Gateway, DynamoDB On-Demand capacity, S3 Intelligent-Tiering, and `t3.nano` for EC2.
 
 ## Screenshots
+- `screenshots/Screenshot (7).png`
+- `screenshots/Screenshot (8).png`
+- `screenshots/Screenshot (9).png`
+- `screenshots/Screenshot (10).png`
+- `screenshots/Screenshot (11).png`
 - `screenshots/Screenshot (12).png`
+- `screenshots/Screenshot (13).png`
 - `screenshots/Screenshot (14).png`
 - `screenshots/Screenshot (15).png`
