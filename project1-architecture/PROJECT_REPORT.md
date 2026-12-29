@@ -131,9 +131,8 @@ The result included `KeyName: project1-key`, `KeyType: rsa`, and a key fingerpri
 
 ### Error 3: Key file permissions
 
-- **What happened:** Ran `chmod 400 project1-key.pem` in CloudShell while preparing the key for SSH use.
-- **Result:** The CloudShell environment did not recognize the command as needed for this workflow.
-- **Fix:** Skipped `chmod` because CloudShell was not used to make a local SSH connection. For SSH from a Unix-like local machine, use:
+- **What happened:** Considered setting permissions on `project1-key.pem` with `chmod` in CloudShell.
+- **Fix:** `chmod` is available in CloudShell, but it was not needed because no local SSH connection was made. For SSH from a Unix-like local machine, use:
 
 ```bash
 chmod 400 project1-key.pem
@@ -165,8 +164,8 @@ chmod 400 project1-key.pem
 - **What happened:** Published a message to SNS and polled SQS, but SQS returned no messages.
 - **Root causes:**
   - The SQS access policy lacked `Action: sqs:SendMessage`.
-  - The SNS subscription status had to be confirmed.
-- **Fix:** Added `sqs:SendMessage` to the SQS policy and confirmed the subscription status before testing again.
+  - The SNS subscription was missing or not in a working state.
+- **Fix:** Added `sqs:SendMessage` to the SQS policy and created or confirmed the subscription from the SNS topic to the SQS queue before testing again.
 
 ### Error 9: DynamoDB key name mismatch
 
